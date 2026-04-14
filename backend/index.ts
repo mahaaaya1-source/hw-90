@@ -1,17 +1,20 @@
 import express from 'express';
 import cors from 'cors';
 import expressWs from 'express-ws';
-import {ActiveConnections, IncomingMessage, OutgoingMessage, Pixel} from './types';
+import type {
+  ActiveConnections,
+  IncomingMessage,
+  OutgoingMessage,
+  Pixel,
+} from './types';
 
 const appBase = express();
 const wsInstance = expressWs(appBase);
 const app = wsInstance.app;
 
-const port = 8000;
+const port = 7000;
 
 app.use(cors());
-
-const router = express.Router();
 
 const activeConnections: ActiveConnections = {};
 const pixels: Pixel[] = [];
@@ -32,7 +35,7 @@ const sendToAllClients = (message: OutgoingMessage): void => {
   });
 };
 
-router.ws('/draw', (ws) => {
+app.ws('/draw', (ws) => {
   const clientId = crypto.randomUUID();
 
   console.log('Client connected:', clientId);
@@ -69,6 +72,7 @@ router.ws('/draw', (ws) => {
             type: 'NEW_PIXELS',
             payload: newPixels,
           });
+
           break;
         }
 
@@ -85,8 +89,6 @@ router.ws('/draw', (ws) => {
     delete activeConnections[clientId];
   });
 });
-
-app.use(router);
 
 app.listen(port, () => {
   console.log(`Server started on port ${port}`);
