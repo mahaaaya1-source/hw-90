@@ -1,0 +1,61 @@
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 32px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.color-picker input {
+  width: 60px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.preview-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #000;
+}
+
+.canvas-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.canvas {
+  display: block;
+  border: 2px solid #222;
+  background: #fff;
+  cursor: crosshair;
+}
